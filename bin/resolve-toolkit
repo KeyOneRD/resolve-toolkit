@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1091
+
+#
+# Resolve Toolkit
+# GNU GPL v3 header...
+#
+
+##################################################
+#
+# File: resolve-toolkit
+#
+# Description:
+#   Main executable entry point.
+#
+##################################################
+
+# Determine project root (one directory up from bin/)
+RTK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Load core modules in correct order
+source "$RTK_ROOT/lib/core/constants.sh"
+source "$RTK_ROOT/lib/core/utils.sh"
+source "$RTK_ROOT/lib/core/errors.sh"
+source "$RTK_ROOT/lib/core/logging.sh"
+source "$RTK_ROOT/lib/core/config.sh"
+source "$RTK_ROOT/lib/core/i18n.sh"
+source "$RTK_ROOT/lib/core/theme.sh"
+source "$RTK_ROOT/lib/core/ui.sh"
+source "$RTK_ROOT/lib/core/deps.sh"
+source "$RTK_ROOT/lib/core/cli.sh"
+source "$RTK_ROOT/lib/core/bootstrap.sh"
+
+# Start application
+rtk_bootstrap "$@"
