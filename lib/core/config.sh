@@ -104,6 +104,45 @@ rtk_config_set() {
     local value="${3:?value required}"
 
     _RTK_CONFIG_DATA["$section.$key"]="$value"
+
+    rtk_config_save
+}
+
+##################################################
+# Save Configuration to File
+##################################################
+
+rtk_config_save() {
+    local config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/resolve-toolkit"
+    local config_file="$config_dir/config.conf"
+
+    mkdir -p "$config_dir"
+
+    local section
+    local key
+    local fullkey
+    declare -A sections=()
+
+    # Collect sections
+    for fullkey in "${!_RTK_CONFIG_DATA[@]}"; do
+        section="${fullkey%%.*}"
+        sections["$section"]=1
+    done
+
+    {
+        for section in "${!sections[@]}"; do
+            printf "[%s]\n" "$section"
+
+            for fullkey in "${!_RTK_CONFIG_DATA[@]}"; do
+                if [[ "$fullkey" == "$section."* ]]; then
+                    key="${fullkey#"$section."}"
+                    printf "%s = %s\n" "$key" "${_RTK_CONFIG_DATA[$fullkey]}"
+                fi
+            done
+
+            printf "\n"
+        done
+    } > "$config_file"
 }
 
 ##################################################
