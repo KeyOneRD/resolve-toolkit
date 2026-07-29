@@ -22,6 +22,23 @@
 readonly _RTK_BOOTSTRAP_LOADED=1
 
 ##################################################
+# Bash Version Check
+##################################################
+
+_rtk_bootstrap_check_bash_version() {
+    local required_major=4
+    local required_minor=4
+
+    if (( BASH_VERSINFO[0] < required_major )) ||
+       (( BASH_VERSINFO[0] == required_major && BASH_VERSINFO[1] < required_minor )); then
+        printf "ERROR: Bash %d.%d or higher is required.\n" \
+            "$required_major" "$required_minor" >&2
+        printf "Current version: %s\n" "$BASH_VERSION" >&2
+        exit 1
+    fi
+}
+
+##################################################
 # Strict Mode
 ##################################################
 
@@ -42,6 +59,8 @@ trap '_rtk_interrupt_handler' INT TERM
 
 rtk_bootstrap() {
     # Load configuration (if file exists)
+    _rtk_bootstrap_check_bash_version
+
     local config_file="config/config.conf"
     rtk_config_load "$config_file"
 
