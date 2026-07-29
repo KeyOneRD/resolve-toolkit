@@ -69,7 +69,10 @@ rtk_cli_handle_config() {
             rtk_config_set "$section" "$key" "$value"
             rtk_log_success "config" "Updated $section.$key"
             ;;
-        *)
+        list)
+            rtk_config_list
+            ;;
+          *)
             rtk_log_error "cli" "Unknown config subcommand"
             return "$RTK_EXIT_USAGE"
             ;;

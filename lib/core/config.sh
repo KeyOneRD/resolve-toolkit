@@ -117,3 +117,10 @@ rtk_config_has() {
 
     [[ -v _RTK_CONFIG_DATA["$composite"] ]]
 }
+
+rtk_config_list() {
+    local key
+    for key in "${!_RTK_CONFIG_DATA[@]}"; do
+        printf "%s = %s\n" "$key" "${_RTK_CONFIG_DATA[$key]}"
+    done | sort
+}
