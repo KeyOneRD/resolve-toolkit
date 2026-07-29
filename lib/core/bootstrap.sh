@@ -61,7 +61,12 @@ rtk_bootstrap() {
     # Load configuration (if file exists)
     _rtk_bootstrap_check_bash_version
 
-    local config_file="config/config.conf"
+    local config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/resolve-toolkit"
+    local config_file="$config_dir/config.conf"
+
+    # Ensure config directory exists
+    mkdir -p "$config_dir"
+    
     rtk_config_load "$config_file"
 
     # Initialize i18n
